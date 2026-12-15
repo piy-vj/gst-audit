@@ -94,7 +94,7 @@ const hsum=a=>H3.reduce((s,h)=>s+num(a&&a[h]),0);
 const hround=a=>{const r=Z();for(const h of H3)r[h]=Math.round(num(a&&a[h]));return r};
 const hscale=(a,k)=>{const r=Z();for(const h of H3)r[h]=num(a&&a[h])*k;return r};
 function inr(n){n=Math.round(num(n));const neg=n<0;let s=String(Math.abs(n));if(s.length>3){let h=s.slice(0,-3),t=s.slice(-3),p=[];while(h.length>2){p.unshift(h.slice(-2));h=h.slice(0,-2)}if(h)p.unshift(h);s=p.join(',')+','+t}return (neg?'-':'')+s}
-const FYS=['2017-18','2018-19','2019-20','2020-21','2021-22','2022-23','2023-24','2024-25','2025-26','2026-27'];
+const FYS=['2017-18','2018-19','2019-20','2020-21','2021-22','2022-23','2023-24','2024-25','2025-26','2026-27','2027-28','2028-29','2029-30','2030-31'];
 function fyOfDate(d){if(!d)return null;const y=d.getFullYear(),m=d.getMonth()+1;const s=m>=4?y:y-1;return s+'-'+String((s+1)%100).padStart(2,'0')}
 function parseDate(v){if(v==null||v==='')return null;if(v instanceof Date)return isNaN(v)?null:v;if(typeof v==='number'&&v>20000&&v<80000){return new Date(Math.round((v-25569)*864e5))}
  const s=String(v).trim().replace(/^[^0-9A-Za-z]+/,'');let m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}
@@ -574,7 +574,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ALLK=[['r1','GSTR-1'],['r3b','GSTR-3B'],['a2','GSTR-2A'],['b2','GSTR-2B'],['r9','GSTR-9'],['r9c','GSTR-9C'],['cash','Electronic cash ledger'],['ecl','Electronic credit ledger'],['ecrs','Credit reversal & re-claimed statement'],['bs','Balance sheet / P&L'],['led','Ledgers / trial balance'],['itr','ITR / computation'],['as26','Form 26AS'],['skip','Ignore']];
 const RET=['r1','r3b','a2','b2','r9','r9c','cash','ecl','ecrs','skip'];
-const AUDFY=['2017-18','2018-19','2019-20','2020-21','2021-22','2022-23','2023-24','2024-25','2025-26','2026-27'];
+const AUDFY=['2020-21','2021-22','2022-23','2023-24','2024-25','2025-26','2026-27','2027-28','2028-29','2029-30','2030-31'];
 const docs=[];let sample=null,downloads=null,imgOK=false,ctl=null,R=null,MODE='',FYS=[];
 const kinds=()=>MODE==='scrutiny'?ALLK.filter(k=>RET.includes(k[0])):ALLK;
 {const d=new Date();$('fDate').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('fys').innerHTML=AUDFY.map(f=>`<label><input type="checkbox" value="${f}"> ${f}</label>`).join('')}
